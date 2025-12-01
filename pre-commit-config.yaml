@@ -1,0 +1,24 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.4.0
+    hooks:
+      - id: check-added-large-files # Bloquea archivos gigantes por error
+      - id: check-merge-conflict # No permite subir código con marcadores de conflicto
+      - id: detect-private-key # SEGURIDAD: Bloquea si detecta claves privadas
+
+  # TU REGLA DE ORO: Bloquear sub-repositorios (Nested Git)
+  - repo: local
+    hooks:
+      - id: forbid-submodules
+        name: Bloquear Repos Anidados (.git dentro de carpetas)
+        entry: bash -c 'if find . -mindepth 2 -name .git -type d | grep -q .; then echo "ERROR: Se detectó un repositorio git anidado. Bórralo antes de seguir."; exit 1; fi'
+        language: system
+        types: [directory]
+
+  # Estandarización de Commits (Conventional Commits)
+  - repo: https://github.com/compilerla/conventional-pre-commit
+    rev: v2.1.1
+    hooks:
+      - id: conventional-pre-commit
+        stages: [commit-msg]
+        args: []

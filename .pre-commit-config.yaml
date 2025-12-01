@@ -1,0 +1,16 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.4.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-added-large-files
+
+  - repo: local
+    hooks:
+      - id: forbid-submodules
+        name: Forbid Nested Git Repos
+        entry: bash -c 'if find . -mindepth 2 -name .git -type d | grep -q .; then echo "Error found nested git repo"; exit 1; fi'
+        language: system
+        types: [directory]
